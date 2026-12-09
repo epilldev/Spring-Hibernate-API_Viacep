@@ -6,13 +6,13 @@ Projeto Back-End desenvolvido com Spring Boot para integração com a API públi
 
 ## 🚀 Tecnologias Utilizadas
 
-* Java 11
-* Spring Boot 2.7.18
+* Java 17
+* Spring Boot 4.2.0
 * Spring Cloud OpenFeign
 * Spring Web
 * Spring Data JPA
 * Hibernate
-* Bean Validation (`javax.validation`)
+* Bean Validation (`jakarta.validation`)
 * Maven
 * MySQL
 * Postman
@@ -147,9 +147,22 @@ application.properties
 
 Executar a aplicação Spring Boot pela IDE ou via Maven:
 
-```bash
-mvn spring-boot:run
+```powershell
+$env:DB_USERNAME = "cadastro_app"
+$env:DB_PASSWORD = "<senha-do-banco>"
+$env:API_USER = "<usuario-da-api>"
+$env:API_PASSWORD = "<senha-da-api>"
+./mvnw spring-boot:run
 ```
+
+Configure também `DB_URL` se o MySQL não estiver em `localhost:3306/cadastro`.
+O banco e as tabelas precisam existir antes de iniciar: o Hibernate valida o
+esquema (`ddl-auto=validate`) e não executa alterações automáticas. Crie um
+usuário MySQL com permissões limitadas ao banco `cadastro`; não use `root`.
+
+O cadastro de usuário (`POST /usuarios`) é público. Os demais endpoints exigem
+HTTP Basic usando `API_USER` e `API_PASSWORD`; publique a API somente atrás de
+HTTPS.
 
 ---
 

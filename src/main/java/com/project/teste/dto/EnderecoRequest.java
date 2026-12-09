@@ -1,11 +1,13 @@
 package com.project.teste.dto;
 
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 
 
 public class EnderecoRequest {
 
     @NotBlank
+    @Pattern(regexp = "\\d{8}", message = "CEP deve conter 8 dígitos")
     private String cep;
 
     @NotBlank
@@ -14,6 +16,7 @@ public class EnderecoRequest {
     private String complemento;
 
     @NotBlank
+    @Pattern(regexp = "\\d{11}", message = "CPF deve conter 11 dígitos")
     private String cpf;
 
     public String getCep() {

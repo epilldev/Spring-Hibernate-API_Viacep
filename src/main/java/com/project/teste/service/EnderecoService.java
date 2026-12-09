@@ -36,6 +36,8 @@ public class EnderecoService {
 
         Endereco endereco = cepService.buscarPeloCep(request.getCep());
 
+        validarRespostaCep(endereco, request.getCep());
+
         endereco.setNumero(request.getNumero());
         endereco.setComplemento(request.getComplemento());
         endereco.setUsuario(usuario);
@@ -48,15 +50,19 @@ public class EnderecoService {
     public EnderecoResponse buscarPorCep(String cep, String numero, String complemento) {
 
         Endereco endereco = cepService.buscarPeloCep(cep);
-
-        if (endereco == null) {
-            throw new RequisicaoNaoEncontradaException("Endereco", "CEP", cep);
-        }
+        validarRespostaCep(endereco, cep);
 
         endereco.setNumero(numero);
         endereco.setComplemento(complemento);
 
         return new EnderecoResponse(endereco);
+    }
+
+    private void validarRespostaCep(Endereco endereco, String cep) {
+        if (endereco == null || Boolean.TRUE.equals(endereco.getErro())
+                || endereco.getCep() == null || endereco.getLocalidade() == null) {
+            throw new RequisicaoNaoEncontradaException("Endereco", "CEP", cep);
+        }
     }
 
     public List<EnderecoResponse> buscarPorCpf(String cpf) {

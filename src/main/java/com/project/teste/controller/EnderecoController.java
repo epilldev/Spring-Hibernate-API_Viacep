@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/enderecos")
@@ -23,7 +24,7 @@ public class EnderecoController {
      * Criar endereço
      */
     @PostMapping
-    public ResponseEntity<EnderecoResponse> criar(@RequestBody EnderecoRequest request) {
+    public ResponseEntity<EnderecoResponse> criar(@Valid @RequestBody EnderecoRequest request) {
 
         EnderecoResponse response = enderecoService.criarEndereco(request);
 

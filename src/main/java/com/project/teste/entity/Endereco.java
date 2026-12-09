@@ -1,8 +1,10 @@
 package com.project.teste.entity;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @SuppressWarnings("serial")
+@JsonIgnoreProperties(ignoreUnknown = true)
 @Entity
 @Table(name = "endereco")
 public class Endereco extends AbstractEntity<Long> {
@@ -31,6 +33,9 @@ public class Endereco extends AbstractEntity<Long> {
     @ManyToOne
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
+
+    @Transient
+    private Boolean erro;
 
     public Endereco() {
     }
@@ -114,5 +119,13 @@ public class Endereco extends AbstractEntity<Long> {
 
     public void setUsuario(Usuario usuario) {
         this.usuario = usuario;
+    }
+
+    public Boolean getErro() {
+        return erro;
+    }
+
+    public void setErro(Boolean erro) {
+        this.erro = erro;
     }
 }
