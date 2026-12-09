@@ -11,9 +11,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequestMapping("/usuarios")
+@Tag(name = "Usuários", description = "Cadastro de usuários")
 public class UsuarioController {
 
     private final UsuarioService service;
@@ -26,6 +29,7 @@ public class UsuarioController {
      * Cadastrar um usuario
      */
     @PostMapping
+    @Operation(summary = "Cadastrar usuário", description = "Cria um usuário. Este endpoint de cadastro é público.")
     public ResponseEntity<UsuarioResponse> cadastrar(
             @Valid @RequestBody UsuarioRequest request) {
 

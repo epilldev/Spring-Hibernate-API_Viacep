@@ -9,9 +9,15 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequestMapping("/enderecos")
+@Tag(name = "Endereços", description = "Cadastro e consulta de endereços")
+@SecurityRequirement(name = "basicAuth")
 public class EnderecoController {
 
     private final EnderecoService enderecoService;
@@ -24,6 +30,7 @@ public class EnderecoController {
      * Criar endereço
      */
     @PostMapping
+    @Operation(summary = "Cadastrar endereço", description = "Consulta o CEP no ViaCEP e associa o endereço ao usuário informado pelo CPF.")
     public ResponseEntity<EnderecoResponse> criar(@Valid @RequestBody EnderecoRequest request) {
 
         EnderecoResponse response = enderecoService.criarEndereco(request);
@@ -35,10 +42,11 @@ public class EnderecoController {
      * Buscar endereço por CEP
      */
     @GetMapping("/cep/{cep}")
+    @Operation(summary = "Consultar endereço por CEP", description = "Busca os dados do endereço no ViaCEP. Número e complemento são informados na consulta e não são persistidos.")
     public ResponseEntity<EnderecoResponse> buscarPorCep(
-            @PathVariable String cep,
-            @RequestParam String numero,
-            @RequestParam(required = false) String complemento) {
+            @Parameter(description = "CEP com 8 dígitos", example = "01001000") @PathVariable("cep") String cep,
+            @Parameter(description = "Número do imóvel", example = "100") @RequestParam("numero") String numero,
+            @Parameter(description = "Complemento do endereço", example = "Apto 12") @RequestParam(value = "complemento", required = false) String complemento) {
 
         EnderecoResponse response = enderecoService.buscarPorCep(cep, numero, complemento);
 
@@ -49,8 +57,9 @@ public class EnderecoController {
      * Buscar endereços por CPF
      */
     @GetMapping
+    @Operation(summary = "Listar endereços por CPF", description = "Retorna os endereços cadastrados para o CPF informado.")
     public ResponseEntity<List<EnderecoResponse>> buscarPorCpf(
-            @RequestParam String cpf) {
+            @Parameter(description = "CPF com 11 dígitos", example = "12345678900") @RequestParam("cpf") String cpf) {
 
         List<EnderecoResponse> lista = enderecoService.buscarPorCpf(cpf);
 

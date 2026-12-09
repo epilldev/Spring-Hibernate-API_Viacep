@@ -26,6 +26,7 @@ Projeto Back-End desenvolvido com Spring Boot para integração com a API públi
 * Cadastro de endereços
 * Consulta de CEP via API ViaCEP
 * Integração REST utilizando OpenFeign
+* Documentação interativa com Swagger UI / OpenAPI
 * Persistência com JPA/Hibernate
 * Validação de requisições
 * Arquitetura em camadas
@@ -163,6 +164,11 @@ usuário MySQL com permissões limitadas ao banco `cadastro`; não use `root`.
 O cadastro de usuário (`POST /usuarios`) é público. Os demais endpoints exigem
 HTTP Basic usando `API_USER` e `API_PASSWORD`; publique a API somente atrás de
 HTTPS.
+
+Com a aplicação em execução, acesse a documentação interativa em
+`http://localhost:8080/swagger-ui.html` ou a especificação OpenAPI em
+`http://localhost:8080/v3/api-docs`. No Swagger UI, use **Authorize** para
+informar as credenciais HTTP Basic antes de executar operações protegidas.
 
 ---
 
