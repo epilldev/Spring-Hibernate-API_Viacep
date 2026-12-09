@@ -4,6 +4,7 @@ import com.project.teste.dto.UsuarioRequest;
 import com.project.teste.dto.UsuarioResponse;
 import com.project.teste.entity.Usuario;
 import com.project.teste.repository.UsuarioRepositorio;
+import com.project.teste.exception.UsuarioDuplicadoException;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -16,6 +17,10 @@ public class UsuarioService {
     }
 
     public UsuarioResponse cadastrar(UsuarioRequest request) {
+
+        if (repositorio.existsByCpf(request.getCpf()) || repositorio.existsByEmail(request.getEmail())) {
+            throw new UsuarioDuplicadoException();
+        }
 
         Usuario usuario = new Usuario();
 

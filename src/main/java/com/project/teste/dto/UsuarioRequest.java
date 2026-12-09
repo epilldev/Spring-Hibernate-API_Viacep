@@ -3,8 +3,8 @@ package com.project.teste.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Past;
+import com.project.teste.validation.CpfValido;
 import java.time.LocalDate;
 
 public class UsuarioRequest {
@@ -17,7 +17,7 @@ public class UsuarioRequest {
     private String email;
 
     @NotBlank
-    @Pattern(regexp = "\\d{11}", message = "CPF deve conter 11 dígitos")
+    @CpfValido
     private String cpf;
 
     @Past

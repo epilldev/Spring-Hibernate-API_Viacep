@@ -6,14 +6,18 @@ public class EnderecoResponse {
 
     private String cep;
     private String logradouro;
+    private String bairro;
     private String cidade;
+    private String uf;
     private String numero;
     private String complemento;
 
     public EnderecoResponse(Endereco endereco) {
         this.cep = endereco.getCep();
         this.logradouro = endereco.getLogradouro();
+        this.bairro = endereco.getBairro();
         this.cidade = endereco.getLocalidade();
+        this.uf = endereco.getUf();
         this.numero = endereco.getNumero();
         this.complemento = endereco.getComplemento();
     }
@@ -36,6 +40,14 @@ public class EnderecoResponse {
 
     public String getCidade() {
         return cidade;
+    }
+
+    public String getBairro() {
+        return bairro;
+    }
+
+    public String getUf() {
+        return uf;
     }
 
     public void setCidade(String cidade) {

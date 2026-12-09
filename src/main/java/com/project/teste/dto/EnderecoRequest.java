@@ -2,6 +2,7 @@ package com.project.teste.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
+import com.project.teste.validation.CpfValido;
 
 
 public class EnderecoRequest {
@@ -16,7 +17,7 @@ public class EnderecoRequest {
     private String complemento;
 
     @NotBlank
-    @Pattern(regexp = "\\d{11}", message = "CPF deve conter 11 dígitos")
+    @CpfValido
     private String cpf;
 
     public String getCep() {

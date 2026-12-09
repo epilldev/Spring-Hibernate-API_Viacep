@@ -186,7 +186,7 @@ Body:
 {
   "nome": "Felipe",
   "email": "felipe@email.com",
-  "cpf": "12345678900",
+  "cpf": "52998224725",
   "dataNascimento": "2000-10-20"
 }
 ```

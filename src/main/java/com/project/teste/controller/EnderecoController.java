@@ -59,7 +59,7 @@ public class EnderecoController {
     @GetMapping
     @Operation(summary = "Listar endereços por CPF", description = "Retorna os endereços cadastrados para o CPF informado.")
     public ResponseEntity<List<EnderecoResponse>> buscarPorCpf(
-            @Parameter(description = "CPF com 11 dígitos", example = "12345678900") @RequestParam("cpf") String cpf) {
+            @Parameter(description = "CPF válido com 11 dígitos", example = "52998224725") @RequestParam("cpf") String cpf) {
 
         List<EnderecoResponse> lista = enderecoService.buscarPorCpf(cpf);
 

@@ -8,6 +8,6 @@ import java.util.List;
 public interface EnderecoRepositorio extends JpaRepository<Endereco, Long> {
 
 
-    List<Endereco> findAllByUsuarioCPF(String CPF);
+    List<Endereco> findAllByUsuario_Cpf(String cpf);
 
 }

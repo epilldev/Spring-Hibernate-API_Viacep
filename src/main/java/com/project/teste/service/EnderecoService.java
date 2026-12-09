@@ -31,7 +31,7 @@ public class EnderecoService {
 
     public EnderecoResponse criarEndereco(EnderecoRequest request) {
 
-        Usuario usuario = usuarioRepositorio.findByCPF(request.getCpf())
+        Usuario usuario = usuarioRepositorio.findByCpf(request.getCpf())
                 .orElseThrow(() -> new RequisicaoNaoEncontradaException("Usuario", "CPF", request.getCpf()));
 
         Endereco endereco = cepService.buscarPeloCep(request.getCep());
@@ -67,19 +67,12 @@ public class EnderecoService {
 
     public List<EnderecoResponse> buscarPorCpf(String cpf) {
 
-        List<Endereco> enderecos = enderecoRepositorio.findAllByUsuarioCPF(cpf);
+        List<Endereco> enderecos = enderecoRepositorio.findAllByUsuario_Cpf(cpf);
 
-        if (enderecos == null || enderecos.isEmpty()) {
-            throw new RequisicaoNaoEncontradaException("Usuario", "CPF", cpf);
-        }
-
-        List<EnderecoResponse> listaResponse = new ArrayList<EnderecoResponse>();
-
+        List<EnderecoResponse> listaResponse = new ArrayList<>(enderecos.size());
         for (Endereco endereco : enderecos) {
-            EnderecoResponse response = new EnderecoResponse(endereco);
-            listaResponse.add(response);
+            listaResponse.add(new EnderecoResponse(endereco));
         }
-
         return listaResponse;
     }
 }
