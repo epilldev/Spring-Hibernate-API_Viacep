@@ -170,6 +170,21 @@ Com a aplicação em execução, acesse a documentação interativa em
 `http://localhost:8080/v3/api-docs`. No Swagger UI, use **Authorize** para
 informar as credenciais HTTP Basic antes de executar operações protegidas.
 
+Para abrir a página guiada de testes, ative o perfil `dev` ao iniciar a
+aplicação e acesse `http://localhost:8080/dev/teste`. Essa rota também exige
+autenticação HTTP Basic. No PowerShell:
+
+```powershell
+docker compose up -d mysql
+$env:SPRING_PROFILES_ACTIVE = "dev"
+./mvnw spring-boot:run
+```
+
+O perfil `dev` usa o banco `cadastro` do Compose (mapeado para a porta local
+`3307`) e cria/atualiza as tabelas automaticamente. Para entrar na página e autorizar as chamadas, use
+`dev_user` / `dev_password`. Essas credenciais são somente para desenvolvimento
+local; o MySQL do Compose escuta apenas em `localhost`.
+
 ---
 
 ### 5. Testar Endpoints no Postman

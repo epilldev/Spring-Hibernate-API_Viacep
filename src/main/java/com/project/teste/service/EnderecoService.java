@@ -32,12 +32,21 @@ public class EnderecoService {
     public EnderecoResponse criarEndereco(EnderecoRequest request) {
 
         Usuario usuario = usuarioRepositorio.findByCpf(request.getCpf())
-                .orElseThrow(() -> new RequisicaoNaoEncontradaException("Usuario", "CPF", request.getCpf()));
+                .orElseThrow(() -> new RequisicaoNaoEncontradaException(
+                        "Usuario", "CPF", request.getCpf()));
 
         Endereco endereco = cepService.buscarPeloCep(request.getCep());
 
         validarRespostaCep(endereco, request.getCep());
 
+        // Normaliza o CEP para armazenar somente os 8 dígitos
+        String cepNormalizado = endereco.getCep().replaceAll("\\D", "");
+
+        if (!cepNormalizado.matches("\\d{8}")) {
+            throw new IllegalArgumentException("CEP inválido.");
+        }
+
+        endereco.setCep(cepNormalizado);
         endereco.setNumero(request.getNumero());
         endereco.setComplemento(request.getComplemento());
         endereco.setUsuario(usuario);

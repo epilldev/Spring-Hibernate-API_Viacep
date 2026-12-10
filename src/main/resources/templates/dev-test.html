@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>API Playground | Ambiente de Desenvolvimento</title>
+
+    <style>
+        :root {
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+            sans-serif;
+            color: #182230;
+            background: #f5f7fb;
+
+            --primary: #3157d5;
+            --primary-hover: #2446b8;
+            --border: #e4e9f1;
+            --muted: #667085;
+            --surface: #ffffff;
+            --success: #067647;
+            --danger: #b42318;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar-content {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 18px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: var(--primary);
+            border-radius: 12px;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 17px;
+            letter-spacing: -0.4px;
+        }
+
+        .brand p {
+            margin: 3px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .environment {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #ecfdf3;
+            color: #067647;
+            border: 1px solid #abefc6;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .environment-dot {
+            width: 7px;
+            height: 7px;
+            background: #12b76a;
+            border-radius: 50%;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 38px 32px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h2 {
+            margin: 9px 0 8px;
+            font-size: clamp(25px, 3vw, 34px);
+            letter-spacing: -1.2px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6;
+            max-width: 700px;
+            font-size: 14px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(320px, 0.85fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .operations {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            min-width: 0;
+        }
+
+        .group-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 13px;
+        }
+
+        .group-heading h3 {
+            margin: 0;
+            font-size: 15px;
+            letter-spacing: -0.2px;
+        }
+
+        .group-heading span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            min-width: 0;
+            padding: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            box-shadow: 0 2px 5px rgba(16, 24, 40, 0.025);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            border-color: #c5d2f5;
+            box-shadow: 0 5px 18px rgba(16, 24, 40, 0.045);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .card-icon {
+            width: 35px;
+            height: 35px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            background: #eef2ff;
+            color: var(--primary);
+            border-radius: 9px;
+            font-size: 17px;
+        }
+
+        .card-title h4 {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .method {
+            padding: 5px 8px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .method.post {
+            background: #fff4e5;
+            color: #b54708;
+        }
+
+        .method.get {
+            background: #ecfdf3;
+            color: #067647;
+        }
+
+        .endpoint {
+            margin-top: 4px;
+            color: var(--muted);
+            font-family: monospace;
+            font-size: 11px;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #344054;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .optional {
+            color: #98a2b3;
+            font-weight: 400;
+        }
+
+        input {
+            width: 100%;
+            height: 40px;
+            padding: 0 11px;
+            background: #fff;
+            color: #182230;
+            border: 1px solid #d0d5dd;
+            border-radius: 7px;
+            outline: none;
+            font-size: 13px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        input::placeholder {
+            color: #98a2b3;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(49, 87, 213, .10);
+        }
+
+        .helper {
+            margin: 5px 0 0;
+            color: #98a2b3;
+            font-size: 10px;
+        }
+
+        .form-button {
+            width: 100%;
+            min-height: 41px;
+            margin-top: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .form-button:hover {
+            background: var(--primary-hover);
+        }
+
+        .form-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .result-panel {
+            position: sticky;
+            top: 20px;
+            min-width: 0;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            box-shadow: 0 2px 5px rgba(16, 24, 40, 0.025);
+        }
+
+        .result-header {
+            padding: 19px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .result-header h3 {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .result-subtitle {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .copy-button {
+            padding: 7px 10px;
+            background: #fff;
+            color: #344054;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        .copy-button:hover {
+            background: #f5f7fb;
+        }
+
+        .result-meta {
+            min-height: 52px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #fafbfc;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            background: #98a2b3;
+            border-radius: 50%;
+        }
+
+        .status.success {
+            color: var(--success);
+        }
+
+        .status.success .status-indicator {
+            background: #12b76a;
+        }
+
+        .status.error {
+            color: var(--danger);
+        }
+
+        .status.error .status-indicator {
+            background: #f04438;
+        }
+
+        .http-code {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--muted);
+        }
+
+        .response-body {
+            min-height: 330px;
+            max-height: 620px;
+            overflow: auto;
+            padding: 20px;
+            background: #101828;
+        }
+
+        .response-body pre {
+            margin: 0;
+            color: #d0d5dd;
+            font-family: "SFMono-Regular", Consolas, monospace;
+            font-size: 12px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .empty-state {
+            min-height: 290px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #98a2b3;
+            gap: 10px;
+        }
+
+        .empty-icon {
+            width: 47px;
+            height: 47px;
+            display: grid;
+            place-items: center;
+            background: #f2f4f7;
+            border-radius: 12px;
+            font-size: 21px;
+        }
+
+        .empty-state strong {
+            color: #475467;
+            font-size: 13px;
+        }
+
+        .empty-state span {
+            max-width: 210px;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: #98a2b3;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        @media (max-width: 1000px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-panel {
+                position: static;
+            }
+
+            .response-body {
+                min-height: 220px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .topbar-content,
+            .container {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .container {
+                padding-top: 28px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar-content {
+                align-items: flex-start;
+            }
+
+            .brand p {
+                max-width: 180px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .environment {
+                font-size: 10px;
+                padding: 7px 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="topbar-content">
+
+        <div class="brand">
+            <div class="brand-icon">{ }</div>
+
+            <div>
+                <h1>API Playground</h1>
+                <p>Painel de testes e integração</p>
+            </div>
+        </div>
+
+        <div class="environment">
+            <span class="environment-dot"></span>
+            AMBIENTE DEV
+        </div>
+
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+        <div class="eyebrow">Developer tools</div>
+
+        <h2>Central de operações</h2>
+
+        <p>
+            Execute requisições, teste os endpoints da aplicação e acompanhe
+            as respostas HTTP em tempo real.
+        </p>
+    </section>
+
+    <div class="content-grid">
+
+        <div class="operations">
+
+            <!-- USUÁRIOS -->
+
+            <section>
+                <div class="group-heading">
+                    <h3>Gerenciamento de usuários</h3>
+                    <span>01 operação</span>
+                </div>
+
+                <div class="cards">
+
+                    <article class="card">
+
+                        <div class="card-header">
+                            <div class="card-title">
+                                <div class="card-icon">♙</div>
+                                <div>
+                                    <h4>Cadastrar usuário</h4>
+                                    <div class="endpoint">/usuarios</div>
+                                </div>
+                            </div>
+
+                            <span class="method post">POST</span>
+                        </div>
+
+                        <form data-endpoint="/usuarios" data-method="POST">
+
+                            <div class="field">
+                                <label for="nome">Nome completo</label>
+                                <input
+                                        id="nome"
+                                        name="nome"
+                                        placeholder="Ex.: João da Silva"
+                                        autocomplete="name"
+                                        required>
+                            </div>
+
+                            <div class="field">
+                                <label for="email">E-mail</label>
+                                <input
+                                        id="email"
+                                        name="email"
+                                        type="email"
+                                        placeholder="joao@email.com"
+                                        autocomplete="email"
+                                        required>
+                            </div>
+
+                            <div class="field">
+                                <label for="cpf-usuario">CPF</label>
+                                <input
+                                        id="cpf-usuario"
+                                        name="cpf"
+                                        inputmode="numeric"
+                                        pattern="[0-9]{11}"
+                                        maxlength="11"
+                                        placeholder="52998224725"
+                                        required>
+                                <p class="helper">Informe os 11 números, sem pontuação.</p>
+                            </div>
+
+                            <div class="field">
+                                <label for="nascimento">Data de nascimento</label>
+                                <input
+                                        id="nascimento"
+                                        name="dataNascimento"
+                                        type="date"
+                                        required>
+                            </div>
+
+                            <button class="form-button" type="submit">
+                                Executar cadastro →
+                            </button>
+
+                        </form>
+
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- ENDEREÇOS -->
+
+            <section>
+                <div class="group-heading">
+                    <h3>Gerenciamento de endereços</h3>
+                    <span>03 operações</span>
+                </div>
+
+                <div class="cards">
+
+                    <article class="card">
+
+                        <div class="card-header">
+                            <div class="card-title">
+                                <div class="card-icon">⌖</div>
+                                <div>
+                                    <h4>Cadastrar endereço</h4>
+                                    <div class="endpoint">/enderecos</div>
+                                </div>
+                            </div>
+
+                            <span class="method post">POST</span>
+                        </div>
+
+                        <form data-endpoint="/enderecos" data-method="POST">
+
+                            <div class="field">
+                                <label for="cpf-endereco">CPF do usuário</label>
+                                <input
+                                        id="cpf-endereco"
+                                        name="cpf"
+                                        inputmode="numeric"
+                                        pattern="[0-9]{11}"
+                                        maxlength="11"
+                                        placeholder="52998224725"
+                                        required>
+                            </div>
+
+                            <div class="field">
+                                <label for="cep-cadastro">CEP</label>
+                                <input
+                                        id="cep-cadastro"
+                                        name="cep"
+                                        inputmode="numeric"
+                                        pattern="[0-9]{8}"
+                                        maxlength="8"
+                                        placeholder="01001000"
+                                        required>
+                            </div>
+
+                            <div class="field">
+                                <label for="numero-cadastro">Número</label>
+                                <input
+                                        id="numero-cadastro"
+                                        name="numero"
+                                        placeholder="Ex.: 120"
+                                        required>
+                            </div>
+
+                            <div class="field">
+                                <label for="complemento-cadastro">
+                                    Complemento <span class="optional">(opcional)</span>
+                                </label>
+                                <input
+                                        id="complemento-cadastro"
+                                        name="complemento"
+                                        placeholder="Apartamento, bloco...">
+                            </div>
+
+                            <button class="form-button" type="submit">
+                                Executar cadastro →
+                            </button>
+
+                        </form>
+
+                    </article>
+
+                    <article class="card">
+
+                        <div class="card-header">
+                            <div class="card-title">
+                                <div class="card-icon">⌕</div>
+                                <div>
+                                    <h4>Consultar CEP</h4>
+                                    <div class="endpoint">/enderecos/cep/{cep}</div>
+                                </div>
+                            </div>
+
+                            <span class="method get">GET</span>
+                        </div>
+
+                        <form id="consulta-cep">
+
+                            <div class="field">
+                                <label for="cep-consulta">CEP</label>
+                                <input
+                                        id="cep-consulta"
+                                        name="cep"
+                                        inputmode="numeric"
+                                        pattern="[0-9]{8}"
+                                        maxlength="8"
+                                        placeholder="01001000"
+                                        required>
+                            </div>
+
+                            <div class="field">
+                                <label for="numero-consulta">Número</label>
+                                <input
+                                        id="numero-consulta"
+                                        name="numero"
+                                        placeholder="Ex.: 120"
+                                        required>
+                            </div>
+
+                            <div class="field">
+                                <label for="complemento-consulta">
+                                    Complemento <span class="optional">(opcional)</span>
+                                </label>
+                                <input
+                                        id="complemento-consulta"
+                                        name="complemento"
+                                        placeholder="Apartamento, bloco...">
+                            </div>
+
+                            <button class="form-button" type="submit">
+                                Consultar endereço →
+                            </button>
+
+                        </form>
+
+                    </article>
+
+                    <article class="card">
+
+                        <div class="card-header">
+                            <div class="card-title">
+                                <div class="card-icon">☷</div>
+                                <div>
+                                    <h4>Listar endereços</h4>
+                                    <div class="endpoint">/enderecos?cpf={cpf}</div>
+                                </div>
+                            </div>
+
+                            <span class="method get">GET</span>
+                        </div>
+
+                        <form id="consulta-cpf">
+
+                            <div class="field">
+                                <label for="cpf-consulta">CPF do usuário</label>
+                                <input
+                                        id="cpf-consulta"
+                                        name="cpf"
+                                        inputmode="numeric"
+                                        pattern="[0-9]{11}"
+                                        maxlength="11"
+                                        placeholder="52998224725"
+                                        required>
+                            </div>
+
+                            <button class="form-button" type="submit">
+                                Listar endereços →
+                            </button>
+
+                        </form>
+
+                    </article>
+
+                </div>
+            </section>
+
+        </div>
+
+        <!-- RESULTADO -->
+
+        <aside class="result-panel" aria-live="polite">
+
+            <div class="result-header">
+                <div>
+                    <h3>Resposta da API</h3>
+                    <div class="result-subtitle">Monitoramento das requisições</div>
+                </div>
+
+                <button class="copy-button" id="copy-result" type="button">
+                    Copiar JSON
+                </button>
+            </div>
+
+            <div class="result-meta">
+
+                <div class="status" id="resultado-status">
+                    <span class="status-indicator"></span>
+                    Aguardando operação
+                </div>
+
+                <div class="http-code" id="resultado-http">
+                    HTTP —
+                </div>
+
+            </div>
+
+            <div class="response-body">
+
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon">{ }</div>
+                    <strong>Nenhuma requisição executada</strong>
+                    <span>
+                        Selecione uma operação ao lado para visualizar
+                        a resposta da API.
+                    </span>
+                </div>
+
+                <pre id="resultado-json" hidden></pre>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <footer class="footer">
+        API Playground · Ferramenta auxiliar de desenvolvimento
+    </footer>
+
+</main>
+
+<script>
+    const statusElement = document.getElementById('resultado-status');
+    const httpElement = document.getElementById('resultado-http');
+    const responseElement = document.getElementById('resultado-json');
+    const emptyState = document.getElementById('empty-state');
+    const copyButton = document.getElementById('copy-result');
+
+    let lastResponse = '';
+
+    function showResult(status, body, failed) {
+        const formattedBody = typeof body === 'string'
+            ? body
+            : JSON.stringify(body, null, 2);
+
+        lastResponse = formattedBody || '';
+
+        statusElement.className = 'status ' + (failed ? 'error' : 'success');
+        statusElement.innerHTML =
+            '<span class="status-indicator"></span>' +
+            (failed ? 'Requisição com erro' : 'Requisição concluída');
+
+        httpElement.textContent = 'HTTP ' + status;
+
+        responseElement.textContent = lastResponse || 'Resposta sem conteúdo.';
+        responseElement.hidden = false;
+        emptyState.hidden = true;
+    }
+
+    function showLoading(button) {
+        button.disabled = true;
+        button.dataset.originalText = button.textContent;
+        button.textContent = 'Processando...';
+
+        statusElement.className = 'status';
+        statusElement.innerHTML =
+            '<span class="status-indicator"></span> Executando requisição';
+
+        httpElement.textContent = 'HTTP ...';
+        responseElement.hidden = true;
+        emptyState.hidden = false;
+        emptyState.querySelector('strong').textContent = 'Aguarde a resposta...';
+        emptyState.querySelector('span').textContent =
+            'A requisição está sendo processada pelo servidor.';
+    }
+
+    function finishLoading(button) {
+        button.disabled = false;
+        button.textContent = button.dataset.originalText;
+    }
+
+    async function sendRequest(url, method, body, button) {
+        if (button) showLoading(button);
+
+        const options = {
+            method,
+            headers: {
+                'Accept': 'application/json'
+            }
+        };
+
+        if (body) {
+            options.headers['Content-Type'] = 'application/json';
+            options.body = JSON.stringify(body);
+        }
+
+        try {
+            const response = await fetch(url, options);
+            const text = await response.text();
+
+            let result = text;
+
+            try {
+                result = text ? JSON.parse(text) : '';
+            } catch (_) {
+                // Mantém a resposta original quando não for JSON.
+            }
+
+            showResult(response.status, result, !response.ok);
+
+        } catch (error) {
+            showResult('Erro de conexão', {
+                mensagem: error.message,
+                detalhe: 'Não foi possível estabelecer comunicação com a API.'
+            }, true);
+
+        } finally {
+            if (button) finishLoading(button);
+        }
+    }
+
+    // Cadastro de usuário e endereço.
+
+    document.querySelectorAll('form[data-endpoint]').forEach(form => {
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+
+            const button = form.querySelector('button[type="submit"]');
+            const body = Object.fromEntries(new FormData(form).entries());
+
+            if (!body.complemento) {
+                delete body.complemento;
+            }
+
+            sendRequest(
+                form.dataset.endpoint,
+                form.dataset.method,
+                body,
+                button
+            );
+        });
+    });
+
+    // Consulta de endereço por CEP.
+
+    document.getElementById('consulta-cep').addEventListener('submit', event => {
+        event.preventDefault();
+
+        const form = new FormData(event.currentTarget);
+        const params = new URLSearchParams({
+            numero: form.get('numero')
+        });
+
+        if (form.get('complemento')) {
+            params.set('complemento', form.get('complemento'));
+        }
+
+        const cep = encodeURIComponent(form.get('cep'));
+        const button = event.currentTarget.querySelector('button');
+
+        sendRequest(
+            `/enderecos/cep/${cep}?${params.toString()}`,
+            'GET',
+            null,
+            button
+        );
+    });
+
+    // Consulta de endereços por CPF.
+
+    document.getElementById('consulta-cpf').addEventListener('submit', event => {
+        event.preventDefault();
+
+        const cpf = new FormData(event.currentTarget).get('cpf');
+        const button = event.currentTarget.querySelector('button');
+
+        sendRequest(
+            `/enderecos?cpf=${encodeURIComponent(cpf)}`,
+            'GET',
+            null,
+            button
+        );
+    });
+
+    // Copiar resposta.
+
+    copyButton.addEventListener('click', async () => {
+        if (!lastResponse) return;
+
+        try {
+            await navigator.clipboard.writeText(lastResponse);
+
+            copyButton.textContent = 'Copiado!';
+
+            setTimeout(() => {
+                copyButton.textContent = 'Copiar JSON';
+            }, 1800);
+
+        } catch (_) {
+            copyButton.textContent = 'Falha ao copiar';
+
+            setTimeout(() => {
+                copyButton.textContent = 'Copiar JSON';
+            }, 1800);
+        }
+    });
+</script>
+
+</body>
+</html>
